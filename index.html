@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChangeOrder Lab</title>
+    <meta
+      name="description"
+      content="ChangeOrder Lab helps freelancers, agencies, and consultants turn scope changes into cleaner change-order language with extra fees, revised timelines, and approval copy."
+    />
+    <meta property="og:title" content="ChangeOrder Lab" />
+    <meta
+      property="og:description"
+      content="Generate a client-friendly change order with scope delta, fee adjustment, timeline impact, approval request, and payment note."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <section class="hero__copy">
+          <p class="eyebrow">Extra ask -> paid change order -> cleaner approval</p>
+          <h1>ChangeOrder Lab</h1>
+          <p class="hero__lede">
+            Turn “can we also add this?” into a structured scope change with revised fee, timing,
+            rationale, and a simple approval path.
+          </p>
+          <div class="hero__chips">
+            <span>Scope delta</span>
+            <span>Fee adjustment</span>
+            <span>Timeline shift</span>
+            <span>Approval ask</span>
+            <span>Payment note</span>
+          </div>
+        </section>
+
+        <aside class="hero__card">
+          <p class="hero__card-label">Best use cases</p>
+          <ul>
+            <li>Additional pages or screens</li>
+            <li>Extra revision rounds</li>
+            <li>Feature or funnel expansion</li>
+            <li>Rush delivery requests</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel--form">
+          <div class="panel__head">
+            <div>
+              <p class="section-label">Input</p>
+              <h2>Scope Change Inputs</h2>
+            </div>
+            <button id="sampleButton" class="button button--ghost" type="button">Load sample</button>
+          </div>
+
+          <form id="changeForm" class="form-grid">
+            <label class="field">
+              <span>Current project</span>
+              <input
+                id="project"
+                name="project"
+                type="text"
+                placeholder="Homepage rewrite and conversion sprint"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Original scope</span>
+              <input
+                id="originalScope"
+                name="originalScope"
+                type="text"
+                placeholder="One homepage plus one revision round"
+                required
+              />
+            </label>
+
+            <label class="field field--wide">
+              <span>What new request was added?</span>
+              <textarea
+                id="newRequest"
+                name="newRequest"
+                rows="3"
+                placeholder="Add a pricing page rewrite and a second walkthrough round for stakeholders."
+                required
+              ></textarea>
+            </label>
+
+            <label class="field">
+              <span>Why does it change the workload?</span>
+              <input
+                id="impactReason"
+                name="impactReason"
+                type="text"
+                placeholder="It adds another high-importance funnel page and extra review coordination"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Additional fee</span>
+              <input
+                id="feeDelta"
+                name="feeDelta"
+                type="text"
+                placeholder="$1.2k additional"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Timeline change</span>
+              <input
+                id="timeDelta"
+                name="timeDelta"
+                type="text"
+                placeholder="+5 business days"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Payment trigger</span>
+              <input
+                id="paymentTrigger"
+                name="paymentTrigger"
+                type="text"
+                placeholder="Approved and paid before the added work begins"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Revised delivery state</span>
+              <input
+                id="revisedOutcome"
+                name="revisedOutcome"
+                type="text"
+                placeholder="Homepage and pricing page copy delivered with two walkthrough rounds"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Tone</span>
+              <select id="tone" name="tone">
+                <option value="clear">Clear</option>
+                <option value="firm">Firm</option>
+                <option value="client">Client-friendly</option>
+                <option value="formal">Formal</option>
+              </select>
+            </label>
+
+            <div class="form-actions">
+              <button class="button" type="submit">Build change order</button>
+              <button id="resetButton" class="button button--ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel--results">
+          <div class="panel__head">
+            <div>
+              <p class="section-label">Output</p>
+              <h2>Change Order Pack</h2>
+            </div>
+            <button id="copyButton" class="button button--ghost" type="button">Copy all</button>
+          </div>
+
+          <div class="cards">
+            <article class="card">
+              <p class="card__label">Commercial angle</p>
+              <p id="angle" class="muted">A sharper change-order angle will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Summary line</p>
+              <p id="summary" class="muted">The summary line will appear here.</p>
+            </article>
+
+            <article class="card card--full">
+              <p class="card__label">Change order draft</p>
+              <pre id="changeOrder" class="output muted">The change order draft will appear here.</pre>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Fee note</p>
+              <p id="feeNote" class="muted">The fee note will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Timeline note</p>
+              <p id="timelineNote" class="muted">The timeline note will appear here.</p>
+            </article>
+
+            <article class="card card--full">
+              <p class="card__label">Approval message</p>
+              <pre id="approvalMessage" class="output muted">The approval message will appear here.</pre>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Payment note</p>
+              <p id="paymentNote" class="muted">The payment note will appear here.</p>
+            </article>
+
+            <article class="card">
+              <p class="card__label">Settlement wallet</p>
+              <div class="wallet-box">
+                <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+                <button id="walletButton" class="button button--ghost button--small" type="button">
+                  Copy wallet
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
